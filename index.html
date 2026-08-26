@@ -6,14 +6,14 @@
     <title>Minhaj University Lahore - Admission Portal</title>
     <style>
         :root {
-            --bg-color: #f0f4f8;
+            --bg-color: #f1f5f9;
             --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --text-muted: #64748b;
+            --text-color: #0f172a;
+            --text-muted: #475569;
             --border-color: #cbd5e1;
-            --primary: #0284c7;        /* Professional Blue */
-            --primary-dark: #0369a1;   /* Darker Blue on Hover */
-            --accent-bg: #e0f2fe;
+            --primary: #1d4ed8;       /* Royal Blue */
+            --primary-dark: #1e40af;  /* Dark Blue */
+            --accent-bg: #eff6ff;     /* Light Blue Tint */
             --transition: all 0.3s ease-in-out;
         }
 
@@ -31,11 +31,11 @@
             overflow-x: hidden;
         }
 
-        /* Header & Responsive Navigation */
+        /* Header & Mobile Responsive Navigation */
         header {
             background: var(--card-bg);
             border-bottom: 3px solid var(--primary);
-            padding: 1rem 1.5rem;
+            padding: 0.8rem 1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -43,47 +43,68 @@
             top: 0;
             z-index: 1000;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            animation: slideDown 0.5s ease-out;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 0.6rem;
         }
 
         .logo-container img {
-            height: 48px;
+            height: 42px;
             object-fit: contain;
         }
 
         .logo-text h1 {
-            font-size: 1.15rem;
+            font-size: 1rem;
             font-weight: 700;
-            color: var(--text-color);
+            color: var(--primary-dark);
+            line-height: 1.2;
         }
 
         .logo-text p {
-            font-size: 0.75rem;
-            color: var(--primary);
+            font-size: 0.7rem;
+            color: var(--text-muted);
             font-weight: 600;
+        }
+
+        /* Hamburger Menu Button for Mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
         }
 
         nav ul {
             display: flex;
             list-style: none;
-            gap: 1rem;
+            gap: 0.5rem;
         }
 
         nav a {
             text-decoration: none;
             color: var(--text-color);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             cursor: pointer;
             transition: var(--transition);
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
+            padding: 0.5rem 0.7rem;
+            border-radius: 6px;
+            display: block;
         }
 
         nav a:hover, nav a.active {
@@ -93,89 +114,121 @@
 
         /* Main Container */
         .container {
-            max-width: 1100px;
-            margin: 1.5rem auto;
-            padding: 0 1rem;
+            max-width: 1000px;
+            margin: 1rem auto;
+            padding: 0 0.8rem;
         }
 
         .section {
             display: none;
-            animation: fadeIn 0.4s ease-in-out forwards;
+            animation: fadeIn 0.3s ease-in-out forwards;
         }
 
         .section.active {
             display: block;
         }
 
-        /* Hero Card */
+        /* Hero Card with Dynamic Image Background Banner */
+        .hero-banner {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(rgba(29, 78, 216, 0.75), rgba(30, 64, 175, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 1rem;
+        }
+
+        .hero-banner h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
         .hero-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 2rem 1.5rem;
-            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.05);
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.05);
             text-align: center;
-        }
-
-        .hero-card h2 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: var(--primary-dark);
-            font-weight: 800;
-        }
-
-        .hero-card p {
-            font-size: 1rem;
-            color: var(--text-muted);
+            overflow: hidden;
             margin-bottom: 1.5rem;
+        }
+
+        .hero-body {
+            padding: 1.5rem 1.2rem;
+        }
+
+        .hero-body p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
             text-align: justify;
         }
 
         .admission-badge {
             display: inline-block;
             background: var(--accent-bg);
-            color: var(--primary-dark);
-            border: 1px solid var(--primary);
-            padding: 0.6rem 1.2rem;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 0.5rem 1rem;
             border-radius: 30px;
             font-weight: 700;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
         }
 
-        /* Program Grid */
+        /* Program Grid with Random Vibe Images */
         .programs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.2rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
         }
 
         .program-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-top: 4px solid var(--primary);
             border-radius: 10px;
-            padding: 1.5rem;
+            overflow: hidden;
             cursor: pointer;
             transition: var(--transition);
             box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .program-card-content {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
         }
 
         .program-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(29, 78, 216, 0.1);
             border-color: var(--primary);
         }
 
         .program-card h3 {
-            font-size: 1.15rem;
-            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
             color: var(--text-color);
         }
 
         .program-card p {
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             margin-bottom: 1rem;
         }
 
@@ -183,13 +236,15 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 0.6rem 1.2rem;
+            padding: 0.6rem 1rem;
             border-radius: 6px;
             font-weight: 600;
+            font-size: 0.9rem;
             cursor: pointer;
             transition: var(--transition);
             display: inline-block;
             text-align: center;
+            width: 100%;
         }
 
         .btn:hover {
@@ -201,26 +256,25 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 1.5rem;
-            margin-top: 1.5rem;
+            padding: 1.2rem;
+            margin-top: 1rem;
             display: none;
-            animation: fadeIn 0.4s ease-out;
         }
 
         .sub-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 0.8rem;
-            margin-top: 1rem;
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
         }
 
         .sub-item {
             background: var(--accent-bg);
             color: var(--text-color);
-            padding: 0.8rem;
+            padding: 0.7rem;
             border-radius: 6px;
             border-left: 4px solid var(--primary);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
         }
 
@@ -229,21 +283,21 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 1.5rem;
+            padding: 1.2rem;
             box-shadow: 0 10px 25px rgba(0,0,0,0.03);
         }
 
         .form-card h2 {
-            margin-bottom: 1.2rem;
-            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
             color: var(--primary-dark);
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.2rem;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+            margin-bottom: 1rem;
         }
 
         .form-group {
@@ -264,7 +318,6 @@
             border-radius: 6px;
             font-size: 0.9rem;
             outline: none;
-            transition: var(--transition);
             background: #fafafa;
             width: 100%;
         }
@@ -272,11 +325,7 @@
         .form-group input:focus, .form-group select:focus {
             border-color: var(--primary);
             background: #fff;
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-        }
-
-        .full-width {
-            grid-column: 1 / -1;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
         }
 
         /* Summary Receipt View */
@@ -284,105 +333,116 @@
             background: var(--card-bg);
             border: 2px dashed var(--primary);
             border-radius: 12px;
-            padding: 1.5rem;
-            margin-top: 1.5rem;
+            padding: 1.2rem;
+            margin-top: 1rem;
             display: none;
-            animation: scaleUp 0.3s ease-out;
         }
 
         .summary-header {
             text-align: center;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 1rem;
-            margin-bottom: 1rem;
-            position: relative;
+            padding-bottom: 0.8rem;
+            margin-bottom: 0.8rem;
         }
 
         .summary-header h2 {
             color: var(--primary-dark);
-            font-size: 1.3rem;
+            font-size: 1.1rem;
         }
 
         .summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 0.8rem;
-            font-size: 0.9rem;
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+            font-size: 0.85rem;
         }
 
         .summary-item {
-            padding: 0.4rem 0;
+            padding: 0.3rem 0;
             border-bottom: 1px solid #f1f5f9;
         }
 
         .passport-preview {
-            width: 85px;
-            height: 95px;
+            width: 75px;
+            height: 85px;
             object-fit: cover;
             border: 1px solid var(--border-color);
             border-radius: 4px;
             display: block;
-            margin: 0 auto 0.8rem auto;
+            margin: 0 auto 0.6rem auto;
         }
 
-        /* Animations & Mobile Optimizations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes scaleUp {
-            from { opacity: 0; transform: scale(0.97); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        /* Mobile Menu Media Queries */
+        /* Mobile Media Query for Navigation Drawer */
         @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 0.8rem;
-                padding: 1rem;
+            .menu-toggle {
+                display: flex;
+            }
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                border-bottom: 2px solid var(--border-color);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+            }
+            nav.open {
+                max-height: 250px;
             }
             nav ul {
+                flex-direction: column;
+                padding: 0.8rem;
                 gap: 0.4rem;
-                flex-wrap: wrap;
-                justify-content: center;
             }
             nav a {
-                font-size: 0.8rem;
-                padding: 0.3rem 0.6rem;
+                padding: 0.6rem 1rem;
+                background: #f8fafc;
             }
-            .hero-card {
-                padding: 1.2rem;
+        }
+
+        @media (min-width: 769px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-            .hero-card h2 {
-                font-size: 1.4rem;
+            .full-width {
+                grid-column: 1 / -1;
             }
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media print {
             header, nav, .btn, .form-card { display: none; }
-            .summary-card { border: 1px solid #000; box-shadow: none; display: block !important; width: 100%; }
+            .summary-card { border: 1px solid #000; display: block !important; width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header & Navigation -->
+    <!-- Header & Responsive Navigation -->
     <header>
         <div class="logo-container">
-            <img src="1000428451.jpg" alt="Minhaj University Logo" onerror="this.src='https://via.placeholder.com/150?text=MUL'">
+            <img src="1000428451.jpg" alt="MUL Logo" onerror="this.src='https://via.placeholder.com/150?text=MUL'">
             <div class="logo-text">
-                <h1>Minhaj University Lahore</h1>
-                <p>Admission Portal Fall 2026</p>
+                <h1>Minhaj University</h1>
+                <p>Lahore - Fall 2026</p>
             </div>
         </div>
-        <nav>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="navMenu">
             <ul>
                 <li><a class="nav-link active" onclick="switchTab('info', event)">Info</a></li>
                 <li><a class="nav-link" onclick="switchTab('programs', event)">Programs</a></li>
@@ -397,53 +457,87 @@
         <!-- 1. University Info Section -->
         <section id="info" class="section active">
             <div class="hero-card">
-                <div class="admission-badge">Admission Open Fall 2026 — Last Date: 30 September, 2026</div>
-                <h2>Welcome to Minhaj University</h2>
-                <p>
-                    Minhaj University Lahore is a private university located in Lahore, Pakistan. It was established in 1986 and chartered by the Government of Punjab. The university offers a wide range of undergraduate, graduate, and doctoral programs in fields such as Computer Science, Management Sciences, Social Sciences, Islamic Studies, and more. With a focus on quality education, research, and character building, Minhaj University aims to prepare students for both academic and professional success.
-                </p>
-                <button class="btn" onclick="document.querySelector('[onclick*=\'programs\']').click()">Explore Programs Offered</button>
+                <div class="hero-banner">
+                    <h2>Welcome to Minhaj University Lahore</h2>
+                </div>
+                <div class="hero-body">
+                    <div class="admission-badge">Admission Open Fall 2026 — Last Date: 30 Sep, 2026</div>
+                    <p>
+                        Minhaj University Lahore is a private university located in Lahore, Pakistan. It was established in 1986 and chartered by the Government of Punjab. The university offers a wide range of undergraduate, graduate, and doctoral programs in fields such as Computer Science, Management Sciences, Social Sciences, Islamic Studies, and more. With a focus on quality education, research, and character building, Minhaj University aims to prepare students for both academic and professional success.
+                    </p>
+                    <button class="btn" style="max-width: 250px; margin: 0 auto;" onclick="switchTab('programs', event)">Explore Programs Offered</button>
+                </div>
             </div>
         </section>
 
-        <!-- 2 & 3. Offer Programs Section -->
+        <!-- 2 & 3. Offer Programs Section with Vibe Images -->
         <section id="programs" class="section">
-            <h2 style="margin-bottom: 1rem; font-weight: 700; color: var(--primary-dark);">Academic Programs & Fee Structures</h2>
+            <h2 style="margin-bottom: 0.8rem; font-weight: 700; color: var(--primary-dark); font-size: 1.3rem;">Academic Programs & Fees</h2>
             <div class="programs-grid">
                 <div class="program-card" onclick="loadSubPrograms(1)">
-                    <h3>1. Post Graduate (ADP)</h3>
-                    <p>2-Years Associate Degree Programs across AI, CS, Cyber Security, Business, IT, English & more.</p>
-                    <button class="btn">View ADP List</button>
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="ADP">
+                    <div class="program-card-content">
+                        <div>
+                            <h3>1. Post Graduate (ADP)</h3>
+                            <p>2-Years Associate Degree Programs across AI, CS, Cyber Security & more.</p>
+                        </div>
+                        <button class="btn">View ADP List</button>
+                    </div>
                 </div>
                 <div class="program-card" onclick="loadSubPrograms(2)">
-                    <h3>2. Graduate Programs (BS)</h3>
-                    <p>4-Years Bachelors degrees in AI, CS, IT, Software Engineering, Engineering, BBA & Sciences.</p>
-                    <button class="btn">View BS Programs</button>
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=500&q=80" alt="BS">
+                    <div class="program-card-content">
+                        <div>
+                            <h3>2. Graduate Programs (BS)</h3>
+                            <p>4-Years Bachelors degrees in AI, CS, IT, Software Engineering & BBA.</p>
+                        </div>
+                        <button class="btn">View BS Programs</button>
+                    </div>
                 </div>
                 <div class="program-card" onclick="loadSubPrograms(3)">
-                    <h3>3. Law Program (LLB)</h3>
-                    <p>4-Years professional Bachelor of Laws program with comprehensive courtroom training.</p>
-                    <button class="btn">View LLB Details</button>
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=500&q=80" alt="Law">
+                    <div class="program-card-content">
+                        <div>
+                            <h3>3. Law Program (LLB)</h3>
+                            <p>4-Years professional Bachelor of Laws program with courtroom training.</p>
+                        </div>
+                        <button class="btn">View LLB Details</button>
+                    </div>
                 </div>
                 <div class="program-card" onclick="loadSubPrograms(4)">
-                    <h3>4. Health & Allied Sciences</h3>
-                    <p>Programs including Doctor of Pharmacy (D-Pharmacy), BS Nutrition, Biochemistry, and Zoology.</p>
-                    <button class="btn">View Programs</button>
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=500&q=80" alt="Health">
+                    <div class="program-card-content">
+                        <div>
+                            <h3>4. Health Sciences</h3>
+                            <p>Programs including Doctor of Pharmacy (D-Pharmacy), BS Nutrition.</p>
+                        </div>
+                        <button class="btn">View Programs</button>
+                    </div>
                 </div>
                 <div class="program-card" onclick="loadSubPrograms(5)">
-                    <h3>5. Masters / M.Phil</h3>
-                    <p>Advanced graduate studies including M.Phil Accounting & Finance, Computer Science, and Arts.</p>
-                    <button class="btn">View M.Phil List</button>
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=500&q=80" alt="MPhil">
+                    <div class="program-card-content">
+                        <div>
+                            <h3>5. Masters / M.Phil</h3>
+                            <p>Advanced graduate studies including M.Phil Accounting & Finance.</p>
+                        </div>
+                        <button class="btn">View M.Phil List</button>
+                    </div>
                 </div>
                 <div class="program-card" onclick="loadSubPrograms(6)">
-                    <h3>6. PhD Programs</h3>
-                    <p>Rigorous research-focused doctoral tracks designed for scholarly excellence and innovation.</p>
-                    <button class="btn">View PhD List</button>
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=500&q=80" alt="PhD">
+                    <div class="program-card-content">
+                        <div>
+                            <h3>6. PhD Programs</h3>
+                            <p>Rigorous research-focused doctoral tracks designed for scholarly excellence.</p>
+                        </div>
+                        <button class="btn">View PhD List</button>
+                    </div>
                 </div>
             </div>
 
             <div id="subProgramView" class="sub-program-container">
-                <h3 id="subProgramTitle" style="color: var(--primary-dark);">Program Details</h3>
+                <h3 id="subProgramTitle" style="color: var(--primary-dark); font-size: 1.1rem;">Program Details</h3>
                 <div id="subProgramList" class="sub-list"></div>
             </div>
         </section>
@@ -451,14 +545,17 @@
         <!-- Eligibility Criteria Section -->
         <section id="eligibility" class="section">
             <div class="hero-card" style="text-align: left;">
-                <h2 style="color: var(--primary-dark);">General Eligibility Criteria</h2>
-                <hr style="margin: 0.8rem 0; border: 0; border-top: 1px solid var(--border-color);">
-                <ul style="padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted); font-size: 0.95rem;">
-                    <li><strong>ADP & BS Programs:</strong> Intermediate (12 years of Education) F.Sc / ICS / ICOM, A-Levels, DAE or equivalent with minimum 50% marks + Interview. Students with F.Sc (Pre-Medical) are required to pass a deficiency course in mathematics (6 credit hours) within one year.</li>
-                    <li><strong>LLB Program:</strong> Intermediate (12 years of Education) with minimum 50% marks + University Interview.</li>
-                    <li><strong>M.Phil / MS Programs:</strong> 16 years of relevant education with minimum CGPA criteria or test score.</li>
-                    <li><strong>PhD Programs:</strong> 18 years of education (MS/M.Phil) with research thesis and relevant subject entry test.</li>
-                </ul>
+                <div class="hero-banner" style="height: 150px; background: linear-gradient(rgba(29, 78, 216, 0.75), rgba(30, 64, 175, 0.85)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+                    <h2 style="font-size: 1.3rem;">Eligibility Criteria & Requirements</h2>
+                </div>
+                <div class="hero-body">
+                    <ul style="padding-left: 1rem; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted); font-size: 0.95rem;">
+                        <li><strong>ADP & BS Programs:</strong> Intermediate (12 years) F.Sc / ICS / ICOM, A-Levels, DAE or equivalent with min 50% marks + Interview. Pre-Medical students need a 6-credit math deficiency course.</li>
+                        <li><strong>LLB Program:</strong> Intermediate (12 years of Education) with minimum 50% marks + Interview.</li>
+                        <li><strong>M.Phil / MS Programs:</strong> 16 years of relevant education with required CGPA or entry test.</li>
+                        <li><strong>PhD Programs:</strong> 18 years of education (MS/M.Phil) with research thesis and subject test.</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -470,7 +567,7 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label>Full Name</label>
-                            <input type="text" id="appName" required placeholder="e.g. Habib Ahmad Siddiqui">
+                            <input type="text" id="appName" required placeholder="Habib Ahmad Siddiqui">
                         </div>
                         <div class="form-group">
                             <label>B-Form / CNIC No</label>
@@ -481,11 +578,11 @@
                             <input type="date" id="appDob" required>
                         </div>
                         <div class="form-group">
-                            <label>Father / Guardian Name</label>
+                            <label>Father Name</label>
                             <input type="text" id="appFName" required placeholder="Guardian Name">
                         </div>
                         <div class="form-group">
-                            <label>Father / Guardian CNIC</label>
+                            <label>Father CNIC</label>
                             <input type="text" id="appFCnic" required placeholder="35202-xxxxxxx-x">
                         </div>
                         <div class="form-group">
@@ -501,21 +598,21 @@
                             <input type="email" id="appEmail" required placeholder="student@email.com">
                         </div>
                         <div class="form-group">
-                            <label>Upload Applicant Photo</label>
+                            <label>Upload Photo</label>
                             <input type="file" id="appImage" accept="image/*" required>
                         </div>
 
                         <!-- Academic Background -->
                         <div class="form-group">
-                            <label>Matric / O-Level Marks</label>
+                            <label>Matric Marks</label>
                             <input type="number" id="appMatricMarks" required placeholder="Total Marks">
                         </div>
                         <div class="form-group">
                             <label>Matric 4 Major Subjects</label>
-                            <input type="text" id="appMatricSubs" required placeholder="Math, Physics, Chemistry, English">
+                            <input type="text" id="appMatricSubs" required placeholder="Math, Physics, Chem, Eng">
                         </div>
                         <div class="form-group">
-                            <label>Intermediate Program</label>
+                            <label>Inter Program</label>
                             <select id="appInterProgram">
                                 <option value="ICS">ICS</option>
                                 <option value="FSc Pre-Medical">FSc (Pre-Medical)</option>
@@ -527,7 +624,7 @@
                         </div>
                         <div class="form-group">
                             <label>Inter 3 Major Subjects</label>
-                            <input type="text" id="appInterSubs" required placeholder="Math, Physics, Computer">
+                            <input type="text" id="appInterSubs" required placeholder="Math, Physics, Comp">
                         </div>
                         <div class="form-group">
                             <label>Intermediate Marks</label>
@@ -551,7 +648,7 @@
                             <input type="text" id="appField" required placeholder="e.g. BS Computer Science">
                         </div>
                     </div>
-                    <button type="submit" class="btn full-width" style="padding: 0.8rem; font-size: 1rem;">Submit Admission Application</button>
+                    <button type="submit" class="btn full-width" style="padding: 0.8rem;">Submit Application</button>
                 </form>
             </div>
 
@@ -560,12 +657,10 @@
                 <div class="summary-header">
                     <img id="sumImagePreview" class="passport-preview" src="" alt="Photo">
                     <h2>MINHAJ UNIVERSITY LAHORE</h2>
-                    <p style="font-size: 0.8rem; color: var(--text-muted);">Official Admission Application Receipt - Fall 2026</p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">Official Admission Receipt - Fall 2026</p>
                 </div>
-                <div class="summary-grid" id="summaryContent">
-                    <!-- Dynamic JavaScript Output -->
-                </div>
-                <div style="margin-top: 1.5rem; text-align: center;">
+                <div class="summary-grid" id="summaryContent"></div>
+                <div style="margin-top: 1rem; text-align: center;">
                     <button class="btn" onclick="window.print()">Print / Save PDF</button>
                 </div>
             </div>
@@ -574,6 +669,12 @@
     </div>
 
     <script>
+        // Hamburger Menu Toggle for Mobile
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('open');
+        }
+
         // Tab Switcher
         function switchTab(tabId, event) {
             document.querySelectorAll('.section').forEach(sec => {
@@ -587,20 +688,22 @@
             if(event && event.target) {
                 event.target.classList.add('active');
             }
+            
+            // Close mobile menu after clicking
+            document.getElementById('navMenu').classList.remove('open');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Program Data mapped from C++ backend code logic
         const programsData = {
             1: {
                 title: "Post Graduate Programs (ADP - 2 Years)",
                 items: [
-                    "1- ADP AI (Fee: PKR 168,750)", "2- ADP Arts (Fee: PKR 63,650)", 
-                    "3- ADP Computer Science (Fee: PKR 168,750)", "4- ADP Cyber Security (Fee: PKR 145,750)", 
-                    "5- ADP Business Administration (Fee: PKR 168,750)", "6- ADP Digital Marketing (Fee: PKR 130,000)", 
-                    "7- ADP Education (Fee: PKR 70,000)", "8- ADP English (Fee: PKR 90,000)", 
-                    "9- ADP Information & Technology (Fee: PKR 168,750)", "10- ADP Mathematics (Fee: PKR 85,000)", 
-                    "11- ADP Islamiyat (Fee: PKR 65,000)", "12- ADP Software Engineering (Fee: PKR 168,750)"
+                    "ADP AI (Fee: PKR 168,750)", "ADP Arts (Fee: PKR 63,650)", 
+                    "ADP Computer Science (Fee: PKR 168,750)", "ADP Cyber Security (Fee: PKR 145,750)", 
+                    "ADP Business Administration (Fee: PKR 168,750)", "ADP Digital Marketing (Fee: PKR 130,000)", 
+                    "ADP Education (Fee: PKR 70,000)", "ADP English (Fee: PKR 90,000)", 
+                    "ADP Information & Technology (Fee: PKR 168,750)", "ADP Mathematics (Fee: PKR 85,000)", 
+                    "ADP Islamiyat (Fee: PKR 65,000)", "ADP Software Engineering (Fee: PKR 168,750)"
                 ]
             },
             2: {
@@ -651,7 +754,6 @@
             container.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Form Submit Handler & Dynamic Receipt Generator
         function handleFormSubmit(event) {
             event.preventDefault();
             
@@ -671,7 +773,6 @@
             const programCat = document.getElementById('appProgramCat').value;
             const field = document.getElementById('appField').value;
 
-            // Handle Image preview
             const imageInput = document.getElementById('appImage');
             if (imageInput.files && imageInput.files[0]) {
                 const reader = new FileReader();
