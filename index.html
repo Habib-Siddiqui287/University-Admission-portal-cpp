@@ -128,11 +128,11 @@
             display: block;
         }
 
-        /* Hero Card with Dynamic Image Background Banner */
+        /* Hero Banner - Light Blue Overlay with Clear Institute Background */
         .hero-banner {
             width: 100%;
-            height: 220px;
-            background: linear-gradient(rgba(29, 78, 216, 0.75), rgba(30, 64, 175, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            height: 240px;
+            background: linear-gradient(rgba(29, 78, 216, 0.35), rgba(30, 64, 175, 0.55)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
             border-radius: 12px 12px 0 0;
             display: flex;
             align-items: center;
@@ -145,7 +145,7 @@
         .hero-banner h2 {
             font-size: 1.6rem;
             font-weight: 800;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
         }
 
         .hero-card {
@@ -181,7 +181,54 @@
             margin-bottom: 1rem;
         }
 
-        /* Program Grid with Random Vibe Images */
+        /* Campus Life Gallery Section */
+        .campus-gallery-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 1.5rem 0 0.8rem 0;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .facility-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(29, 78, 216, 0.12);
+            border-color: var(--primary);
+        }
+
+        .facility-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .facility-card h4 {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            padding: 0.7rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Program Grid with Vibe Images */
         .programs-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -454,7 +501,7 @@
 
     <div class="container">
 
-        <!-- 1. University Info Section -->
+        <!-- 1. University Info Section (Home Page) -->
         <section id="info" class="section active">
             <div class="hero-card">
                 <div class="hero-banner">
@@ -465,6 +512,44 @@
                     <p>
                         Minhaj University Lahore is a private university located in Lahore, Pakistan. It was established in 1986 and chartered by the Government of Punjab. The university offers a wide range of undergraduate, graduate, and doctoral programs in fields such as Computer Science, Management Sciences, Social Sciences, Islamic Studies, and more. With a focus on quality education, research, and character building, Minhaj University aims to prepare students for both academic and professional success.
                     </p>
+
+                    <!-- Campus Life & Facilities Gallery -->
+                    <h3 class="campus-gallery-title">Campus Life & Facilities</h3>
+                    <div class="facility-grid">
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=500&q=80" alt="Library">
+                            <h4>Modern Library</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=500&q=80" alt="Classes">
+                            <h4>Smart Classrooms</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=500&q=80" alt="Labs">
+                            <h4>Computer & Science Labs</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=500&q=80" alt="Seminars">
+                            <h4>Seminars & Events</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" alt="Canteen">
+                            <h4>Cafeteria & Canteen</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=500&q=80" alt="Students">
+                            <h4>Student Community</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?auto=format&fit=crop&w=500&q=80" alt="Grounds">
+                            <h4>Sports Grounds</h4>
+                        </div>
+                        <div class="facility-card">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=80" alt="GYM">
+                            <h4>Fitness GYM</h4>
+                        </div>
+                    </div>
+
                     <button class="btn" style="max-width: 250px; margin: 0 auto;" onclick="switchTab('programs', event)">Explore Programs Offered</button>
                 </div>
             </div>
@@ -545,7 +630,7 @@
         <!-- Eligibility Criteria Section -->
         <section id="eligibility" class="section">
             <div class="hero-card" style="text-align: left;">
-                <div class="hero-banner" style="height: 150px; background: linear-gradient(rgba(29, 78, 216, 0.75), rgba(30, 64, 175, 0.85)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+                <div class="hero-banner" style="height: 150px; background: linear-gradient(rgba(29, 78, 216, 0.4), rgba(30, 64, 175, 0.6)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
                     <h2 style="font-size: 1.3rem;">Eligibility Criteria & Requirements</h2>
                 </div>
                 <div class="hero-body">
